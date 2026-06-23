@@ -1,0 +1,54 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: main-dor-services-api
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/maindorservices
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: zonkengguepivanel@gmail.com
+    password: llhr nqps soxw ukrv
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+# App-specific config
+app:
+  mail:
+    from: zonkengguepivanel@gmail.com
+    to: zonkengguepivanel@gmail.com
+
+  jwt:
+    secret: MainDorServicesSecretKey2024VeryLongSecureSecretKeyForJWTTokenGeneration
+    expiration-ms: 86400000  # 24 heures
+
+# Twilio (WhatsApp)
+twilio:
+  account-sid: YOUR_TWILIO_ACCOUNT_SID
+  auth-token: YOUR_TWILIO_AUTH_TOKEN
+  whatsapp-from: +14155238886   # Sandbox Twilio WhatsApp
+  whatsapp-to: +32XXXXXXXXX     # Numéro de la gérante avec préfixe pays

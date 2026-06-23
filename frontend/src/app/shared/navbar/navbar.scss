@@ -1,0 +1,187 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: var(--transition);
+  padding: 0;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: transparent;
+    transition: var(--transition);
+  }
+
+  &.scrolled::before {
+    background: rgba(13, 17, 23, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 2px 24px rgba(0,0,0,0.3);
+  }
+
+  &__inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+    gap: 24px;
+  }
+
+  // ── Logo ──────────────────────────────────────────────────────────────────
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    z-index: 1;
+  }
+
+  &__logo-icon {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-gold);
+
+    .material-icons {
+      color: #2a1f00;
+      font-size: 22px;
+    }
+  }
+
+  &__logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  &__logo-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.5px;
+  }
+
+  &__logo-sub {
+    font-size: 0.68rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--gold);
+  }
+
+  // ── Desktop Nav ───────────────────────────────────────────────────────────
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    z-index: 1;
+  }
+
+  &__link {
+    position: relative;
+    padding: 8px 16px;
+    color: rgba(255,255,255,0.8);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+    border-radius: var(--radius-xs);
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 20px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: transform 0.25s ease;
+    }
+
+    &:hover {
+      color: var(--white);
+      &::after { transform: translateX(-50%) scaleX(1); }
+    }
+
+    &.active {
+      color: var(--gold);
+      &::after { transform: translateX(-50%) scaleX(1); background: var(--gold); }
+    }
+  }
+
+  // ── Actions ───────────────────────────────────────────────────────────────
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 1;
+  }
+
+  // ── Burger ────────────────────────────────────────────────────────────────
+  &__burger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition-fast);
+
+      &:nth-child(1).open { transform: translateY(7px) rotate(45deg); }
+      &:nth-child(2).open { opacity: 0; transform: scaleX(0); }
+      &:nth-child(3).open { transform: translateY(-7px) rotate(-45deg); }
+    }
+  }
+
+  // ── Mobile Menu ───────────────────────────────────────────────────────────
+  &__mobile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 0 24px 0;
+    max-height: 0;
+    overflow: hidden;
+    background: rgba(13,17,23,0.97);
+    backdrop-filter: blur(20px);
+    transition: max-height 0.4s ease, padding 0.4s ease;
+
+    &.open {
+      max-height: 400px;
+      padding: 16px 24px 24px;
+    }
+  }
+
+  &__mobile-link {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    color: rgba(255,255,255,0.85);
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: var(--radius-xs);
+    transition: var(--transition-fast);
+
+    &:hover { color: var(--gold); background: var(--gold-alpha); }
+  }
+}

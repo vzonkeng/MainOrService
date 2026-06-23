@@ -1,0 +1,140 @@
+<div class="dashboard">
+  <!-- Topbar -->
+  <header class="dash-topbar">
+    <div class="dash-topbar__logo">
+      <span class="material-icons">cleaning_services</span>
+      <span>Main D'or Services — Admin</span>
+    </div>
+    <div class="dash-topbar__actions">
+      <button class="btn btn--outline-gold" (click)="load()">
+        <mat-icon>refresh</mat-icon> Actualiser
+      </button>
+      <button class="btn btn--blue" (click)="logout()">
+        <mat-icon>logout</mat-icon> Déconnexion
+      </button>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <!-- Stats -->
+    <div class="dash-stats">
+      <div class="dash-stat dash-stat--total">
+        <span class="dash-stat__value">{{ counts.total }}</span>
+        <span class="dash-stat__label">Total</span>
+      </div>
+      <div class="dash-stat dash-stat--new">
+        <span class="dash-stat__value">{{ counts.new }}</span>
+        <span class="dash-stat__label">Nouveaux</span>
+      </div>
+      <div class="dash-stat dash-stat--progress">
+        <span class="dash-stat__value">{{ counts.in_progress }}</span>
+        <span class="dash-stat__label">En cours</span>
+      </div>
+      <div class="dash-stat dash-stat--done">
+        <span class="dash-stat__value">{{ counts.completed }}</span>
+        <span class="dash-stat__label">Traités</span>
+      </div>
+    </div>
+
+    <!-- Filter -->
+    <div class="dash-filter">
+      <h2 class="dash-filter__title">Demandes de contact</h2>
+      <div class="filter-chips">
+        <button
+          *ngFor="let s of statusOptions"
+          class="filter-chip"
+          [class.active]="filter() === s.value"
+          (click)="filter.set(s.value)"
+        >{{ s.label }}</button>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    @if (loading()) {
+      <div class="dash-loading">
+        <div class="spinner-large"></div>
+        <p>Chargement des demandes...</p>
+      </div>
+    }
+
+    <!-- Table -->
+    @if (!loading() && filtered.length > 0) {
+      <div class="table-wrapper">
+        <table mat-table [dataSource]="filtered" class="dash-table">
+
+          <ng-container matColumnDef="fullName">
+            <th mat-header-cell *matHeaderCellDef>Nom</th>
+            <td mat-cell *matCellDef="let r"><strong>{{ r.fullName }}</strong></td>
+          </ng-container>
+
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef>Email</th>
+            <td mat-cell *matCellDef="let r">
+              <a [href]="'mailto:' + r.email">{{ r.email }}</a>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="phone">
+            <th mat-header-cell *matHeaderCellDef>Téléphone</th>
+            <td mat-cell *matCellDef="let r">
+              <a [href]="'tel:' + r.phone">{{ r.phone }}</a>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="serviceType">
+            <th mat-header-cell *matHeaderCellDef>Service</th>
+            <td mat-cell *matCellDef="let r">{{ getServiceLabel(r.serviceType) }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="preferredDate">
+            <th mat-header-cell *matHeaderCellDef>Date souhaitée</th>
+            <td mat-cell *matCellDef="let r">{{ r.preferredDate || '—' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Statut</th>
+            <td mat-cell *matCellDef="let r">
+              <span class="status-chip" [ngClass]="statusClass(r.status)">
+                {{ getStatusLabel(r.status) }}
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="createdAt">
+            <th mat-header-cell *matHeaderCellDef>Reçu le</th>
+            <td mat-cell *matCellDef="let r">
+              {{ r.createdAt | date:'dd/MM/yyyy HH:mm' }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let r">
+              <div class="actions-cell">
+                <select class="status-select" [value]="r.status" (change)="updateStatus(r.id!, $any($event.target).value)">
+                  <option value="NEW">Nouveau</option>
+                  <option value="IN_PROGRESS">En cours</option>
+                  <option value="COMPLETED">Traité</option>
+                  <option value="CANCELLED">Annulé</option>
+                </select>
+                <button class="icon-btn icon-btn--delete" (click)="delete(r.id!)" title="Supprimer">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="columns"></tr>
+          <tr mat-row *matRowDef="let r; columns: columns;" [class.row--new]="r.status === 'NEW'"></tr>
+        </table>
+      </div>
+    }
+
+    @if (!loading() && filtered.length === 0) {
+      <div class="dash-empty">
+        <mat-icon>inbox</mat-icon>
+        <p>Aucune demande pour ce filtre.</p>
+      </div>
+    }
+  </main>
+</div>

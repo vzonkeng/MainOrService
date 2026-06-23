@@ -1,0 +1,47 @@
+<!-- Page Header -->
+<section class="page-hero">
+  <div class="page-hero__overlay"></div>
+  <div class="container page-hero__content">
+    <div class="badge">Nos Prestations</div>
+    <h1 class="page-hero__title">Nos <span class="accent-gold">Services</span></h1>
+    <p class="page-hero__subtitle">Une gamme complète de solutions de nettoyage pour chaque type d'espace</p>
+  </div>
+</section>
+
+<!-- Services List -->
+<section class="section">
+  <div class="container">
+    <div class="service-detail" *ngFor="let s of services; let i = index" [id]="s.id" [class.reverse]="i % 2 !== 0">
+      <div class="service-detail__image">
+        <img [src]="s.image" [alt]="s.title" loading="lazy">
+        <div class="service-detail__badge">
+          <span class="material-icons">{{ s.icon }}</span>
+        </div>
+      </div>
+      <div class="service-detail__body">
+        <div class="badge">{{ s.subtitle }}</div>
+        <h2 class="section-title">{{ s.title }}</h2>
+        <p class="service-detail__desc">{{ s.desc }}</p>
+        <ul class="service-detail__features">
+          <li *ngFor="let f of s.features">
+            <span class="material-icons">check_circle</span>
+            {{ f }}
+          </li>
+        </ul>
+        <a routerLink="/contact" class="btn btn--gold" style="margin-top:28px">
+          <span class="material-icons">request_quote</span>
+          Demander un devis
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-bar">
+  <div class="container cta-bar__inner">
+    <h2 class="cta-bar__title">Vous ne trouvez pas votre besoin ?</h2>
+    <p class="cta-bar__sub">Contactez-nous — nous proposons des solutions sur mesure.</p>
+    <a routerLink="/contact" class="btn btn--gold">Nous contacter</a>
+  </div>
+</section>

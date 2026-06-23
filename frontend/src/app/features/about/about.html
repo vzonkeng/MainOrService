@@ -1,0 +1,79 @@
+<section class="page-hero">
+  <div class="page-hero__overlay"></div>
+  <div class="container page-hero__content">
+    <div class="badge">Notre Histoire</div>
+    <h1 class="page-hero__title">À <span class="accent-gold">Propos</span></h1>
+    <p class="page-hero__subtitle">Découvrez qui nous sommes et ce qui nous anime</p>
+  </div>
+</section>
+
+<!-- Story -->
+<section class="section">
+  <div class="container">
+    <div class="about-story">
+      <div class="about-story__image">
+        <img src="assets/images/hero-about.jpg" alt="Notre équipe" loading="lazy">
+        <div class="about-story__years">
+          <span class="about-story__years-num">8+</span>
+          <span class="about-story__years-text">années d'excellence</span>
+        </div>
+      </div>
+      <div class="about-story__content">
+        <div class="badge">Notre Mission</div>
+        <h2 class="section-title">Née d'une passion pour la <span class="accent">propreté</span></h2>
+        <p style="color:var(--gray-600);line-height:1.8;margin-bottom:20px">
+          Main D'or Services est née d'une conviction simple : chaque espace mérite d'être impeccable.
+          Fondée il y a plus de 8 ans, notre entreprise est aujourd'hui un acteur reconnu du nettoyage
+          professionnel en Belgique.
+        </p>
+        <p style="color:var(--gray-600);line-height:1.8;margin-bottom:32px">
+          Nous servons des particuliers exigeants, des entreprises ambitieuses, des hôtels de prestige
+          et des institutions publiques avec le même niveau de rigueur et de passion. Notre secret ?
+          Une équipe formée, engagée et fière de son travail.
+        </p>
+        <div class="about-story__stats">
+          <div class="about-story__stat">
+            <strong>500+</strong><span>clients fidèles</span>
+          </div>
+          <div class="about-story__stat">
+            <strong>1200+</strong><span>projets réalisés</span>
+          </div>
+          <div class="about-story__stat">
+            <strong>100%</strong><span>satisfaction</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="section" style="background:var(--off-white)">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:56px">
+      <div class="badge">Ce qui nous guide</div>
+      <h2 class="section-title">Nos <span class="accent">Valeurs</span></h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card anim-fade-up" *ngFor="let v of values; let i = index" [class]="'delay-' + (i+1)">
+        <div class="value-card__icon">
+          <span class="material-icons">{{ v.icon }}</span>
+        </div>
+        <h3 class="value-card__title">{{ v.title }}</h3>
+        <p class="value-card__desc">{{ v.desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-bar">
+  <div class="container cta-bar__inner">
+    <h2>Rejoignez notre famille de clients satisfaits</h2>
+    <p>Faites confiance à notre expertise pour prendre soin de vos espaces.</p>
+    <div class="cta-bar__actions">
+      <a routerLink="/contact" class="btn btn--gold">Demander un devis</a>
+      <a routerLink="/services" class="btn btn--outline-white">Voir nos services</a>
+    </div>
+  </div>
+</section>

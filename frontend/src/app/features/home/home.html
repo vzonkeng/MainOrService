@@ -1,0 +1,298 @@
+<!-- ══════════════════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero__bg">
+    <div class="hero__overlay"></div>
+    <div class="hero__particles">
+      @for (p of [1,2,3,4,5,6]; track p) {
+        <div class="hero__particle"></div>
+      }
+    </div>
+  </div>
+
+  <div class="container hero__content">
+    <div class="hero__text anim-fade-up">
+      <div class="badge">✦ Nettoyage Premium en Belgique</div>
+      <h1 class="hero__title">
+        L'Excellence du<br>
+        <span class="hero__title-accent">Nettoyage</span><br>
+        Professionnel
+      </h1>
+      <p class="hero__subtitle">
+        Particuliers, entreprises, hôtels, écoles — nous apportons propreté, hygiène et sérénité
+        à chaque espace que nous touchons, avec passion et rigueur.
+      </p>
+      <div class="hero__actions">
+        <a routerLink="/contact" class="btn btn--gold">
+          <span class="material-icons">request_quote</span>
+          Demander un devis gratuit
+        </a>
+        <a routerLink="/services" class="btn btn--outline-white">
+          Découvrir nos services
+          <span class="material-icons">arrow_forward</span>
+        </a>
+      </div>
+      <div class="hero__trust">
+        <div class="hero__trust-item"><span class="material-icons">verified</span> Équipe certifiée</div>
+        <div class="hero__trust-item"><span class="material-icons">eco</span> Produits écologiques</div>
+        <div class="hero__trust-item"><span class="material-icons">star</span> 500+ clients satisfaits</div>
+      </div>
+    </div>
+
+    <div class="hero__card-float anim-float">
+      <div class="hero__card">
+        <span class="material-icons hero__card-icon">cleaning_services</span>
+        <div class="hero__card-text">
+          <strong>Intervention rapide</strong>
+          <span>Réponse sous 24h</span>
+        </div>
+      </div>
+      <div class="hero__card hero__card--sm">
+        <span class="material-icons" style="color:var(--gold)">star</span>
+        <div class="hero__card-text">
+          <strong>4.9/5</strong>
+          <span>Note moyenne</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__scroll"><span></span></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SERVICES
+══════════════════════════════════════════════════════════════ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:56px">
+      <div class="badge">Nos Prestations</div>
+      <h2 class="section-title">Un service pour <span class="accent">chaque besoin</span></h2>
+      <p class="section-subtitle" style="margin:0 auto">
+        De votre domicile aux espaces publics, nous maîtrisons chaque type d'intervention
+        avec des équipes spécialisées et du matériel professionnel.
+      </p>
+    </div>
+    <div class="services-grid">
+      @for (s of services; track s.title; let i = $index) {
+        <div class="service-card" [class]="'delay-' + (i+1) + ' anim-fade-up'">
+          <div class="service-card__icon" [style.background]="'linear-gradient(135deg, ' + s.color + '22, ' + s.color + '44)'">
+            <span class="material-icons" [style.color]="s.color">{{ s.icon }}</span>
+          </div>
+          <h3 class="service-card__title">{{ s.title }}</h3>
+          <p class="service-card__desc">{{ s.desc }}</p>
+          <a routerLink="/services" class="service-card__link">
+            En savoir plus <span class="material-icons">arrow_forward</span>
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     FEATURES / POURQUOI NOUS
+══════════════════════════════════════════════════════════════ -->
+<section class="section why-us">
+  <div class="container">
+    <div class="why-us__inner">
+      <div class="why-us__left">
+        <div class="badge">Pourquoi nous choisir ?</div>
+        <h2 class="section-title">La propreté,<br><span class="accent">c'est notre passion</span></h2>
+        <p class="section-subtitle">
+          Chez Main D'or Services, nous ne faisons pas que nettoyer — nous créons
+          des espaces où il fait bon vivre et travailler.
+        </p>
+        <a routerLink="/contact" class="btn btn--gold" style="margin-top:32px">
+          <span class="material-icons">mail_outline</span>
+          Contactez-nous
+        </a>
+      </div>
+      <div class="why-us__features">
+        @for (f of features; track f.title; let i = $index) {
+          <div class="feature-item" [class]="'delay-' + (i+1) + ' anim-fade-up'">
+            <div class="feature-item__icon">
+              <span class="material-icons">{{ f.icon }}</span>
+            </div>
+            <div>
+              <h4 class="feature-item__title">{{ f.title }}</h4>
+              <p class="feature-item__desc">{{ f.desc }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     STATS
+══════════════════════════════════════════════════════════════ -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      @for (s of stats; track s.label; let i = $index) {
+        <div class="stat-item" [class]="'delay-' + (i+1)">
+          <div class="stat-item__value">{{ s.value }}</div>
+          <div class="stat-item__label">{{ s.label }}</div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════════════════════════ -->
+<section class="section testimonials-section">
+  <div class="container">
+
+    <div class="text-center" style="margin-bottom:56px">
+      <div class="badge">Témoignages</div>
+      <h2 class="section-title">Ce que disent <span class="accent">nos clients</span></h2>
+      <p class="section-subtitle" style="margin:0 auto">
+        Des expériences authentiques partagées par nos clients satisfaits.
+      </p>
+    </div>
+
+    <!-- Liste des témoignages -->
+    @if (loading()) {
+      <div class="testimonials-loading">
+        <div class="loading-dot"></div>
+        <div class="loading-dot"></div>
+        <div class="loading-dot"></div>
+      </div>
+    } @else if (testimonials().length === 0) {
+      <div class="testimonials-empty">
+        <span class="material-icons">rate_review</span>
+        <p>Soyez le premier à laisser un témoignage !</p>
+      </div>
+    } @else {
+      <div class="testimonials-grid">
+        @for (t of testimonials(); track t.id; let i = $index) {
+          <div class="testimonial-card anim-fade-up" [class]="'delay-' + ((i % 3) + 1)">
+            <div class="testimonial-card__stars">
+              @for (s of stars(t.rating); track $index) {
+                <span class="material-icons">star</span>
+              }
+            </div>
+            <p class="testimonial-card__text">"{{ t.message }}"</p>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar">{{ t.authorName[0].toUpperCase() }}</div>
+              <div>
+                <div class="testimonial-card__name">{{ t.authorName }}</div>
+                <div class="testimonial-card__role">{{ t.role || 'Client' }}</div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Bouton / Formulaire témoignage -->
+    <div class="testimonial-cta">
+      @if (!showForm()) {
+        <button class="btn btn--outline-gold" (click)="showForm.set(true)">
+          <span class="material-icons">rate_review</span>
+          Laisser un témoignage
+        </button>
+      } @else {
+        <div class="testimonial-form-card">
+          <div class="testimonial-form-card__header">
+            <h3>Partagez votre expérience</h3>
+            <button class="close-btn" (click)="cancelForm()">
+              <span class="material-icons">close</span>
+            </button>
+          </div>
+
+          <!-- Étoiles -->
+          <div class="star-selector">
+            <span class="star-selector__label">Votre note *</span>
+            <div class="star-selector__stars">
+              @for (star of starRange; track star) {
+                <button
+                  type="button"
+                  class="star-btn"
+                  [class.active]="star <= (hoveredRating() || selectedRating())"
+                  (click)="setRating(star)"
+                  (mouseenter)="hoveredRating.set(star)"
+                  (mouseleave)="hoveredRating.set(0)"
+                >
+                  <span class="material-icons">star</span>
+                </button>
+              }
+            </div>
+            @if (selectedRating() > 0) {
+              <span class="star-selector__hint">
+                {{ ['', 'Insuffisant', 'Passable', 'Bien', 'Très bien', 'Excellent !'][selectedRating()] }}
+              </span>
+            }
+          </div>
+
+          <form [formGroup]="form" (ngSubmit)="submitTestimonial()">
+            <div class="tform-row">
+              <mat-form-field appearance="outline" style="width:100%">
+                <mat-label>Votre nom *</mat-label>
+                <input matInput formControlName="authorName" placeholder="Marie Dupont">
+                @if (getError('authorName')) {
+                  <mat-error>{{ getError('authorName') }}</mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" style="width:100%">
+                <mat-label>Votre fonction</mat-label>
+                <input matInput formControlName="role" placeholder="Directrice d'hôtel (optionnel)">
+              </mat-form-field>
+            </div>
+
+            <mat-form-field appearance="outline" style="width:100%">
+              <mat-label>Votre témoignage *</mat-label>
+              <textarea matInput formControlName="message" rows="4"
+                placeholder="Partagez votre expérience avec Main D'or Services..."></textarea>
+              @if (getError('message')) {
+                <mat-error>{{ getError('message') }}</mat-error>
+              }
+            </mat-form-field>
+
+            <div class="tform-actions">
+              <button type="button" class="btn btn--ghost" (click)="cancelForm()">Annuler</button>
+              <button type="submit" class="btn btn--gold" [disabled]="sending()">
+                @if (sending()) {
+                  <span class="spinner"></span> Envoi...
+                } @else {
+                  <span class="material-icons">send</span> Publier
+                }
+              </button>
+            </div>
+          </form>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     CTA
+══════════════════════════════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-section__inner">
+      <div class="cta-section__text">
+        <h2 class="cta-section__title">Prêt à transformer vos espaces ?</h2>
+        <p class="cta-section__subtitle">Contactez-nous dès aujourd'hui pour un devis gratuit et sans engagement.</p>
+      </div>
+      <div class="cta-section__actions">
+        <a routerLink="/contact" class="btn btn--gold">
+          <span class="material-icons">request_quote</span>
+          Devis gratuit
+        </a>
+        <a href="tel:+32000000000" class="btn btn--outline-white">
+          <span class="material-icons">phone</span>
+          Nous appeler
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+<header class="navbar" [class.scrolled]="scrolled()">
+  <div class="navbar__inner container">
+
+    <!-- Logo -->
+    <a class="navbar__logo" routerLink="/" (click)="closeMenu()">
+      <div class="navbar__logo-icon">
+        <span class="material-icons">cleaning_services</span>
+      </div>
+      <div class="navbar__logo-text">
+        <span class="navbar__logo-main">Main D'or</span>
+        <span class="navbar__logo-sub">Services</span>
+      </div>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="navbar__nav hide-mobile">
+      <a
+        *ngFor="let link of navLinks"
+        class="navbar__link"
+        [routerLink]="link.path"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+      >{{ link.label }}</a>
+    </nav>
+
+    <!-- CTA + Burger -->
+    <div class="navbar__actions">
+      <a routerLink="/contact" class="btn btn--gold hide-mobile">
+        <span class="material-icons">mail_outline</span>
+        Demander un devis
+      </a>
+      <button class="navbar__burger hide-desktop" (click)="toggleMenu()" aria-label="Menu">
+        <span [class.open]="menuOpen()"></span>
+        <span [class.open]="menuOpen()"></span>
+        <span [class.open]="menuOpen()"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="navbar__mobile" [class.open]="menuOpen()">
+    <a
+      *ngFor="let link of navLinks"
+      class="navbar__mobile-link"
+      [routerLink]="link.path"
+      (click)="closeMenu()"
+    >{{ link.label }}</a>
+    <a routerLink="/contact" class="btn btn--gold" style="margin-top:8px" (click)="closeMenu()">
+      Demander un devis
+    </a>
+  </div>
+</header>

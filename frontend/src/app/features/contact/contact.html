@@ -1,0 +1,177 @@
+<section class="page-hero">
+  <div class="page-hero__overlay"></div>
+  <div class="container page-hero__content">
+    <div class="badge">Parlons-nous</div>
+    <h1 class="page-hero__title">Demandez votre <span class="accent-gold">Devis</span></h1>
+    <p class="page-hero__subtitle">Gratuit, sans engagement, réponse sous 24h</p>
+  </div>
+</section>
+
+<section class="section contact-section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Info -->
+      <div class="contact-info">
+        <h2 class="section-title">Nous sommes là <span class="accent">pour vous</span></h2>
+        <p style="color:var(--gray-600);line-height:1.8;margin-bottom:36px">
+          Remplissez le formulaire et notre gérante vous recontacte personnellement dans les 24 heures.
+          Vous pouvez aussi nous appeler directement.
+        </p>
+
+        <div class="contact-info__items">
+          <div class="contact-info__item">
+            <div class="contact-info__icon">
+              <span class="material-icons">phone</span>
+            </div>
+            <div>
+              <div class="contact-info__label">Téléphone</div>
+              <a href="tel:+32000000000" class="contact-info__value">+32 000 000 000</a>
+            </div>
+          </div>
+          <div class="contact-info__item">
+            <div class="contact-info__icon">
+              <span class="material-icons">email</span>
+            </div>
+            <div>
+              <div class="contact-info__label">Email</div>
+              <a href="mailto:contact&#64;maindorservices.be" class="contact-info__value">contact&#64;maindorservices.be</a>
+            </div>
+          </div>
+          <div class="contact-info__item">
+            <div class="contact-info__icon">
+              <span class="material-icons">location_on</span>
+            </div>
+            <div>
+              <div class="contact-info__label">Adresse</div>
+              <span class="contact-info__value">Bruxelles, Belgique</span>
+            </div>
+          </div>
+          <div class="contact-info__item">
+            <div class="contact-info__icon">
+              <span class="material-icons">schedule</span>
+            </div>
+            <div>
+              <div class="contact-info__label">Horaires</div>
+              <span class="contact-info__value">Lun–Sam : 8h00–19h00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-info__whatsapp">
+          <span class="material-icons">chat</span>
+          <div>
+            <strong>WhatsApp disponible</strong>
+            <p>Envoyez-nous un message WhatsApp pour une réponse rapide</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="contact-form-wrapper">
+        @if (sent()) {
+          <div class="form-success">
+            <div class="form-success__icon">
+              <span class="material-icons">check_circle</span>
+            </div>
+            <h3>Merci pour votre message !</h3>
+            <p>Notre gérante vous contactera dans les 24 heures pour discuter de votre projet.</p>
+            <button class="btn btn--outline-gold" (click)="sent.set(false)">
+              Envoyer une autre demande
+            </button>
+          </div>
+        } @else {
+          <form class="contact-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+            <h3 class="contact-form__title">Votre demande de devis</h3>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Nom complet *</mat-label>
+                <input matInput formControlName="fullName" placeholder="Marie Dupont">
+                <mat-icon matPrefix>person</mat-icon>
+                @if (getError('fullName')) {
+                  <mat-error>{{ getError('fullName') }}</mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Adresse email *</mat-label>
+                <input matInput formControlName="email" type="email" placeholder="marie&#64;exemple.com">
+                <mat-icon matPrefix>email</mat-icon>
+                @if (getError('email')) {
+                  <mat-error>{{ getError('email') }}</mat-error>
+                }
+              </mat-form-field>
+            </div>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Téléphone *</mat-label>
+                <input matInput formControlName="phone" placeholder="+32 XXX XX XX XX">
+                <mat-icon matPrefix>phone</mat-icon>
+                @if (getError('phone')) {
+                  <mat-error>{{ getError('phone') }}</mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Type de service *</mat-label>
+                <mat-select formControlName="serviceType">
+                  <mat-option *ngFor="let s of serviceTypes" [value]="s.value">
+                    {{ s.label }}
+                  </mat-option>
+                </mat-select>
+                <mat-icon matPrefix>cleaning_services</mat-icon>
+                @if (getError('serviceType')) {
+                  <mat-error>{{ getError('serviceType') }}</mat-error>
+                }
+              </mat-form-field>
+            </div>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Date d'intervention souhaitée</mat-label>
+              <input matInput [matDatepicker]="picker" formControlName="preferredDate"
+                     [min]="minDate" placeholder="JJ/MM/AAAA" readonly>
+              <mat-icon matPrefix>calendar_today</mat-icon>
+              <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-datepicker #picker startView="month"></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Décrivez votre besoin *</mat-label>
+              <textarea
+                matInput
+                formControlName="message"
+                rows="5"
+                placeholder="Surface en m², fréquence souhaitée, contraintes particulières..."
+              ></textarea>
+              <mat-icon matPrefix>description</mat-icon>
+              @if (getError('message')) {
+                <mat-error>{{ getError('message') }}</mat-error>
+              }
+            </mat-form-field>
+
+            <button
+              type="submit"
+              class="btn btn--gold submit-btn"
+              [disabled]="sending()"
+            >
+              @if (sending()) {
+                <span class="spinner"></span>
+                Envoi en cours...
+              } @else {
+                <span class="material-icons">send</span>
+                Envoyer ma demande
+              }
+            </button>
+
+            <p class="form-note">
+              <span class="material-icons">lock</span>
+              Vos données sont protégées et ne seront jamais partagées.
+            </p>
+          </form>
+        }
+      </div>
+    </div>
+  </div>
+</section>

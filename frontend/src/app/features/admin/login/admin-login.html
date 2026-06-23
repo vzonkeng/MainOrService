@@ -1,0 +1,53 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-card__header">
+      <div class="login-card__logo">
+        <span class="material-icons">cleaning_services</span>
+      </div>
+      <h1 class="login-card__title">Main D'or Services</h1>
+      <p class="login-card__sub">Espace Administrateur</p>
+    </div>
+
+    @if (error()) {
+      <div class="login-error">
+        <span class="material-icons">error_outline</span>
+        {{ error() }}
+      </div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="login()" novalidate class="login-form">
+      <mat-form-field appearance="outline">
+        <mat-label>Nom d'utilisateur</mat-label>
+        <input matInput formControlName="username" autocomplete="username">
+        <mat-icon matPrefix>person</mat-icon>
+        @if (form.get('username')?.touched && form.get('username')?.hasError('required')) {
+          <mat-error>Champ obligatoire</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Mot de passe</mat-label>
+        <input matInput formControlName="password" [type]="showPwd() ? 'text' : 'password'" autocomplete="current-password">
+        <mat-icon matPrefix>lock</mat-icon>
+        <button type="button" matSuffix (click)="togglePwd()" style="background:none;border:none;cursor:pointer;color:var(--gray-400)">
+          <mat-icon>{{ showPwd() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+        @if (form.get('password')?.touched && form.get('password')?.hasError('required')) {
+          <mat-error>Champ obligatoire</mat-error>
+        }
+      </mat-form-field>
+
+      <button type="submit" class="btn btn--gold login-btn" [disabled]="loading()">
+        @if (loading()) {
+          <span class="spinner"></span> Connexion...
+        } @else {
+          <span class="material-icons">login</span> Se connecter
+        }
+      </button>
+    </form>
+
+    <div class="login-card__back">
+      <a routerLink="/">← Retour au site</a>
+    </div>
+  </div>
+</div>
